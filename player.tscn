@@ -3,9 +3,10 @@
 [ext_resource type="Script" uid="uid://du58fsvdpngr6" path="res://player.gd" id="1_4flbx"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_5sytx"]
+height = 4.0
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_5sytx"]
-height = 2.04375
+height = 4.0109377
 
 [node name="Player" type="CharacterBody3D" unique_id=130911126]
 script = ExtResource("1_4flbx")
@@ -17,5 +18,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012500048, 0)
 mesh = SubResource("CylinderMesh_5sytx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=661877910]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03437507, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.028906107, 0)
 shape = SubResource("CylinderShape3D_5sytx")

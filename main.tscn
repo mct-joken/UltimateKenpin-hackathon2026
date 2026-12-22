@@ -8,13 +8,45 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_5sytx"]
 size = Vector3(20, 2, 20)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_qkqkh"]
+size = Vector3(1.8000001, 10, 17)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1bvp3"]
+size = Vector3(16, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k0uc6"]
+size = Vector3(1, 10, 17)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bft8k"]
+size = Vector3(3.8, 2, 13.400001)
+
 [node name="Main" type="Node" unique_id=549101779]
 
 [node name="Room" type="StaticBody3D" parent="." unique_id=613411612]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room" unique_id=752540977]
+[node name="FloorCollision" type="CollisionShape3D" parent="Room" unique_id=752540977]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 shape = SubResource("BoxShape3D_5sytx")
+
+[node name="Wall1Collision" type="CollisionShape3D" parent="Room" unique_id=1819962342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 4.5, 0)
+shape = SubResource("BoxShape3D_qkqkh")
+
+[node name="Wall2Collision" type="CollisionShape3D" parent="Room" unique_id=1324897698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 4.5, 8.3)
+shape = SubResource("BoxShape3D_1bvp3")
+
+[node name="Wall3Collision" type="CollisionShape3D" parent="Room" unique_id=1066598778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 4.5, -8.3)
+shape = SubResource("BoxShape3D_1bvp3")
+
+[node name="Wall4Collision" type="CollisionShape3D" parent="Room" unique_id=851410915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 4.5, 0)
+shape = SubResource("BoxShape3D_k0uc6")
+
+[node name="ConveyorCollision" type="CollisionShape3D" parent="Room" unique_id=325892611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6999997, 0.5, -0.19999957)
+shape = SubResource("BoxShape3D_bft8k")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Room" unique_id=80612305]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
@@ -22,22 +54,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 [node name="いろりろ" parent="Room/MeshInstance3D" unique_id=1659739625 instance=ExtResource("1_ig7tw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.568036, 0)
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=930342067]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
-shadow_enabled = true
+[node name="Light" type="Node3D" parent="Room" unique_id=165334789]
+
+[node name="DirectionalLight3D1" type="DirectionalLight3D" parent="Room/Light" unique_id=259308004]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1, 6, 0)
+light_energy = 0.5
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="Room/Light" unique_id=1880960119]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1, 5.9999995, -6)
+light_energy = 0.5
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="Room/Light" unique_id=220876361]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1, 6, 5.5)
+light_energy = 0.5
 
 [node name="Player" parent="." unique_id=130911126 instance=ExtResource("2_0xm2m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, 0)
 
 [node name="CameraPivot" type="Marker3D" parent="Player" unique_id=1205240660]
-transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0.5, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Player/CameraPivot" unique_id=6905607]
-transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 1.0000001, -1.0000001)
-
-[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=259308004]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
-light_energy = 0.5
+transform = Transform3D(1, 0, 0, 0, 0.96592593, 0.25881907, 0, -0.25881907, 0.96592593, 0, 1.0000002, -1.0000001)
 
 [node name="DollSpawner" type="Node3D" parent="." unique_id=818580955]
 script = ExtResource("3_h2yge")
