@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://5venj20oxkpj" path="res://いろりろ.glb" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://cwxyv63h7uys2" path="res://player.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://cdr2y0jdikl2u" path="res://doll_spawner.gd" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://wjh5mngemvde" path="res://doll.tscn" id="4_1bvp3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5sytx"]
 size = Vector3(20, 2, 20)
@@ -36,3 +38,7 @@ transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 1.0000001,
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=259308004]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
 light_energy = 0.5
+
+[node name="DollSpawner" type="Node3D" parent="." unique_id=818580955]
+script = ExtResource("3_h2yge")
+doll_scene = ExtResource("4_1bvp3")
