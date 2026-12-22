@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dvs8rhe78vbq6"]
+
+[ext_resource type="Script" uid="uid://cfl65sxxl5p26" path="res://button.gd" id="1_vx7jy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_45x5o"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_45x5o"]
+material = SubResource("StandardMaterial3D_45x5o")
+height = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_60ol6"]
+height = 0.2
+
+[node name="MoveButton" type="Area3D" unique_id=1048679922]
+script = ExtResource("1_vx7jy")
+
+[node name="ButtonMesh" type="MeshInstance3D" parent="." unique_id=398755008]
+mesh = SubResource("CylinderMesh_45x5o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1288924264]
+shape = SubResource("CylinderShape3D_60ol6")
