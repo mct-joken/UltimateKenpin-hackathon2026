@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dtd66syg7lt7o"]
+
+[ext_resource type="Script" uid="uid://dg0kf7jb3vord" path="res://entities/cheese/cheese.gd" id="1_fxt3x"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h4lk6"]
+albedo_color = Color(0.72627, 0.5730258, 0.22980776, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_60ol6"]
+material = SubResource("StandardMaterial3D_h4lk6")
+bottom_radius = 0.53
+height = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_60ol6"]
+height = 0.2
+
+[node name="Cheese" type="Area3D" unique_id=1872461259]
+script = ExtResource("1_fxt3x")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1338871610]
+mesh = SubResource("CylinderMesh_60ol6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1366494867]
+shape = SubResource("CylinderShape3D_60ol6")

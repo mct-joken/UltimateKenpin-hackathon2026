@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://jlpk7623kdop"
-path="res://.godot/imported/コイ.glb-699f9471a53ea39c4161e8c69018b466.scn"
+uid="uid://ixx2h5j8ljhh"
+path="res://.godot/imported/部屋.glb-1a4fa6e15cd3c62f03b936a2c78a952c.scn"
 
 [deps]
 
-source_file="res://Object/コイ.glb"
-dest_files=["res://.godot/imported/コイ.glb-699f9471a53ea39c4161e8c69018b466.scn"]
+source_file="res://objects/部屋.glb"
+dest_files=["res://.godot/imported/部屋.glb-1a4fa6e15cd3c62f03b936a2c78a952c.scn"]
 
 [params]
 
