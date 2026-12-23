@@ -25,7 +25,7 @@ func spawn_doll(doll_name: String = ""):
 	var selected_doll: PackedScene
 	
 	if doll_name == "":
-		# 名前が指定されなければランダム（値の配列から選ぶ）
+		# 名前が指定されなければランダム
 		selected_name = doll_dict.keys().pick_random()
 		selected_doll = doll_dict[selected_name]
 	elif doll_dict.has(doll_name):

@@ -13,14 +13,14 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		# 左右回転は本体（Y軸）
+		# 左右回転
 		rotate_y(-event.relative.x * mouse_sensitivity)
-		# 上下回転はHead（X軸）でクランプ
+		# 上下回転
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
 		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-89.0), deg_to_rad(89.0))
 
 	if event.is_action_pressed("ui_cancel"):
-		# Escでマウスカーソル解放（再クリックで戻すなら別途処理）
+		# Escでマウスカーソル解放
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _physics_process(delta: float) -> void:
@@ -28,11 +28,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 
-	# ジャンプ（Input Mapに "jump" を追加している場合）
-	# if Input.is_action_just_pressed("jump") and is_on_floor():
-	# 	velocity.y = jump_velocity
-
-	# 水平移動（カメラの向き基準）
+	# 水平移動
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction := (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
 
