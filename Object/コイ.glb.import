@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://jlpk7623kdop"
-path="res://.godot/imported/コイ.glb-2379612b2fd9699bb964a99fd9b9e532.scn"
+path="res://.godot/imported/コイ.glb-699f9471a53ea39c4161e8c69018b466.scn"
 
 [deps]
 
-source_file="res://コイ.glb"
-dest_files=["res://.godot/imported/コイ.glb-2379612b2fd9699bb964a99fd9b9e532.scn"]
+source_file="res://Object/コイ.glb"
+dest_files=["res://.godot/imported/コイ.glb-699f9471a53ea39c4161e8c69018b466.scn"]
 
 [params]
 

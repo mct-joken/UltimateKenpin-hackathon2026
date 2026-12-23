@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c3cakwmordbag"]
 
-[ext_resource type="PackedScene" uid="uid://5venj20oxkpj" path="res://いろりろ.glb" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://ixx2h5j8ljhh" path="res://Object/部屋.glb" id="1_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://cwxyv63h7uys2" path="res://player.tscn" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://cdr2y0jdikl2u" path="res://doll_spawner.gd" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://wjh5mngemvde" path="res://doll.tscn" id="4_1bvp3"]
@@ -12,13 +12,16 @@ size = Vector3(20, 2, 20)
 size = Vector3(1.8000001, 10, 17)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1bvp3"]
-size = Vector3(16, 10, 1)
+size = Vector3(16, 10, 1.3000001)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_k0uc6"]
-size = Vector3(1, 10, 17)
+size = Vector3(1, 10, 18)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bft8k"]
-size = Vector3(3.8, 2, 13.400001)
+size = Vector3(3.8, 2.4, 15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ruqli"]
+size = Vector3(3, 2, 4.3)
 
 [node name="Main" type="Node" unique_id=549101779]
 
@@ -37,22 +40,35 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 4.5, 8.3)
 shape = SubResource("BoxShape3D_1bvp3")
 
 [node name="Wall3Collision" type="CollisionShape3D" parent="Room" unique_id=1066598778]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 4.5, -8.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 4.5, -9.150001)
 shape = SubResource("BoxShape3D_1bvp3")
 
 [node name="Wall4Collision" type="CollisionShape3D" parent="Room" unique_id=851410915]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 4.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 4.5, -0.5)
 shape = SubResource("BoxShape3D_k0uc6")
 
 [node name="ConveyorCollision" type="CollisionShape3D" parent="Room" unique_id=325892611]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6999997, 0.5, -0.19999957)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6999997, 0.70000005, 0.5999999)
 shape = SubResource("BoxShape3D_bft8k")
+
+[node name="ConveyorCollision2" type="CollisionShape3D" parent="Room" unique_id=632683313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 1, 0.050000012)
+shape = SubResource("BoxShape3D_ruqli")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Room" unique_id=80612305]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 
-[node name="いろりろ" parent="Room/MeshInstance3D" unique_id=1659739625 instance=ExtResource("1_ig7tw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.568036, 0)
+[node name="部屋" parent="Room/MeshInstance3D" unique_id=1845705892 instance=ExtResource("1_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="立方体_024" parent="Room/MeshInstance3D/部屋" index="44" unique_id=1103802607]
+transform = Transform3D(-0.84955, 0, 0, 0, 0.3216693, 0, 0, 0, 2.5518832, -2.732, 1.55, 0.02)
+
+[node name="立方体_026" parent="Room/MeshInstance3D/部屋" index="49" unique_id=936875910]
+transform = Transform3D(-0.28570884, 0, -0.00030942622, 0, 0.33511633, 0, -0.0005427604, 0, 0.16288182, -4.601, 1.6, 1.935)
+
+[node name="立方体_029" parent="Room/MeshInstance3D/部屋" index="50" unique_id=1008332313]
+transform = Transform3D(-0.28570884, 0, -0.00030942622, 0, 0.33511633, 0, -0.0005427604, 0, 0.16288182, -4.601, 1.6, -1.889)
 
 [node name="Light" type="Node3D" parent="Room" unique_id=165334789]
 
@@ -74,3 +90,5 @@ doll_scene = ExtResource("4_1bvp3")
 
 [node name="Player" parent="." unique_id=130911126 instance=ExtResource("2_0xm2m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4586196, 1.9875, 0.0027913153)
+
+[editable path="Room/MeshInstance3D/部屋"]
