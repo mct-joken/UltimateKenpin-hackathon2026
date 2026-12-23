@@ -11,36 +11,34 @@ extends Node
 var is_moving := false
 
 func _ready() -> void:
-	# 2つのボタンの pressed シグナルを受け取ったら同じ関数を呼ぶ
+	# 初期位置に移動
+	target.global_position = start_position.global_position
+	# 2つのボタンの シグナルを受け取ったらそれぞれの関数を呼ぶ
 	hassou_button.pressed.connect(_on_hassou_button_pressed)
 	haiki_button.pressed.connect(_on_haiki_button_pressed)
 
 func _on_hassou_button_pressed() -> void:
-	if is_moving or not is_instance_valid(target):
-		return
-	is_moving = true
-	
-	# Tweenを使って「ゆっくり移動して、終わったら消える」アニメーションを作る
-	var tween := create_tween()
-	# 3.0秒かけてdestinationの位置まで移動（TransSine / EaseInOut で滑らかに）
-	tween.tween_property(target, "global_position", hassou_point.global_position, 3.0)\
-		.set_trans(Tween.TRANS_SINE)\
-		.set_ease(Tween.EASE_IN_OUT)
-	
-	# 移動が終わったらターゲットを消す
-	tween.tween_callback(target.queue_free)
-	
+	move_target(hassou_point.global_position)
+
 func _on_haiki_button_pressed() -> void:
-	if is_moving or not is_instance_valid(target):
+	move_target(haiki_point.global_position)
+
+# 物体を指定ポイントまで動かす
+func move_target(destination_pos: Vector3) -> void:
+	if is_moving:
 		return
 	is_moving = true
 	
-	# Tweenを使って「ゆっくり移動して、終わったら消える」アニメーションを作る
+	# 初期位置に戻して表示させる
+	target.global_position = start_position.global_position
+	target.visible = true
+	
 	var tween := create_tween()
-	# 3.0秒かけてdestinationの位置まで移動（TransSine / EaseInOut で滑らかに）
-	tween.tween_property(target, "global_position", haiki_point.global_position, 3.0)\
+	tween.tween_property(target, "global_position", destination_pos, 3.0)\
 		.set_trans(Tween.TRANS_SINE)\
 		.set_ease(Tween.EASE_IN_OUT)
 	
-	# 移動が終わったらターゲットを消す
-	tween.tween_callback(target.queue_free)
+	tween.tween_callback(func():
+		target.visible = false
+		is_moving = false
+	)
