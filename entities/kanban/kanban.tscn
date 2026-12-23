@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dexwb6bav27c4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_45x5o"]
+albedo_color = Color(0.6576957, 0.5133543, 0.37729406, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_60ol6"]
+material = SubResource("StandardMaterial3D_45x5o")
+size = Vector3(0.8, 0.6, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h4lk6"]
+albedo_color = Color(0.65882355, 0.5137255, 0.3764706, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_60ol6"]
+material = SubResource("StandardMaterial3D_h4lk6")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_60ol6"]
+height = 0.2
+radius = 0.03
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_60ol6"]
+size = Vector3(0.8, 0.6, 0.1)
+
+[node name="Kanban" type="Node3D" unique_id=1736527100]
+
+[node name="mesh_board" type="MeshInstance3D" parent="." unique_id=1847979601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_60ol6")
+
+[node name="mesh_stick" type="MeshInstance3D" parent="." unique_id=704697947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("CylinderMesh_60ol6")
+
+[node name="col_stick" type="CollisionShape3D" parent="." unique_id=1116698597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("CylinderShape3D_60ol6")
+
+[node name="col_board" type="CollisionShape3D" parent="." unique_id=1659273231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_60ol6")

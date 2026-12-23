@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://wjh5mngemvde"]
+
+[ext_resource type="Script" uid="uid://dgb70w3gfdm8y" path="res://entities/doll/doll_moving.gd" id="1_31lgc"]
+[ext_resource type="PackedScene" uid="uid://jlpk7623kdop" path="res://objects/コイ.glb" id="1_gq337"]
+
+[node name="doll" type="Node3D" unique_id=559631178]
+script = ExtResource("1_31lgc")
+
+[node name="コイ" parent="." unique_id=1981337046 instance=ExtResource("1_gq337")]
