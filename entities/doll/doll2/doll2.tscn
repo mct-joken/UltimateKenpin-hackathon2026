@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b7robvpqh0yle"]
+
+[ext_resource type="Script" uid="uid://dgb70w3gfdm8y" path="res://entities/doll/doll_moving.gd" id="1_h8wep"]
+[ext_resource type="PackedScene" uid="uid://c1jybgxw6034u" path="res://objects/squid_game_doll.glb" id="1_tcyjl"]
+
+[node name="Doll2" type="Node3D" unique_id=2097131712]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+script = ExtResource("1_h8wep")
+
+[node name="Sketchfab_Scene" parent="." unique_id=905177767 instance=ExtResource("1_tcyjl")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)

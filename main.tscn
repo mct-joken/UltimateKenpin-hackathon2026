@@ -4,7 +4,8 @@
 [ext_resource type="Script" uid="uid://b4j4483y5o30l" path="res://main.gd" id="1_lquwl"]
 [ext_resource type="PackedScene" uid="uid://cwxyv63h7uys2" path="res://entities/player/player.tscn" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://cdr2y0jdikl2u" path="res://entities/doll/doll_spawner.gd" id="3_h2yge"]
-[ext_resource type="PackedScene" uid="uid://wjh5mngemvde" path="res://entities/doll/doll.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://wjh5mngemvde" path="res://entities/doll/doll1/doll.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://b7robvpqh0yle" path="res://entities/doll/doll2/doll2.tscn" id="5_272bh"]
 [ext_resource type="PackedScene" uid="uid://dtd66syg7lt7o" path="res://entities/cheese/cheese.tscn" id="6_7mycd"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5sytx"]
@@ -94,8 +95,11 @@ doll_point = NodePath("../DollPoint")
 hassou_point = NodePath("../HassouPoint")
 haiki_point = NodePath("../HaikiPoint")
 doll_dict = Dictionary[String, PackedScene]({
+"ikagame": ExtResource("5_272bh"),
 "test_koi": ExtResource("4_1bvp3")
 })
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="DollSpawner" unique_id=76183739]
 
 [node name="Player" parent="." unique_id=130911126 instance=ExtResource("2_0xm2m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4586196, 2.9875, 0.0027913153)

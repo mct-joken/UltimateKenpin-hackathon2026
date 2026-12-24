@@ -7,6 +7,16 @@ extends Node3D
 # 人形の種類; インスペクタから増やしたり名前変えたりできるはず
 @export var doll_dict: Dictionary[String, PackedScene] = {}
 
+@onready var audio_player = $AudioStreamPlayer
+var sound_dict = {
+	"sound_A": preload("res://sounds/otoware_IMG_1446-pitch.mp3"),
+	"sound_B": preload("res://sounds/otowareジャンプスケア長めver.mp3"),
+	"sound_C": preload("res://sounds/otowareジャンプスケア３-pitch-[AudioTrimmer.com].mp3"),
+	"sound_D": preload("res://sounds/otowareジャンプスケア４-pitch.mp3"),
+	"sound_E": preload("res://sounds/ジャンプスケアおそらく8.mp3"),
+	"sound_F": preload("res://sounds/ジャンプスケア２-pitch-[AudioTrimmer.com].mp3")
+	}
+
 var spawn_count = 0
 # いまフィールドにいる人形を覚えておく
 var current_doll = null
@@ -64,3 +74,11 @@ func _on_doll_finished():
 	# await get_tree().create_timer(1.0).timeout
 	# 次の人形を出現
 	# spawn_doll()
+
+func play_sound(sound):
+	audio_player.stream = sound
+	audio_player.play()
+	print("音を再生しました")
+
+func play_random_sound():
+	play_sound(sound_dict[sound_dict.keys().pick_random()])

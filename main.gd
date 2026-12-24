@@ -14,6 +14,7 @@ func _ready():
 	# 人形の転送が終わったら、両方のボタンをリセットする
 	$DollSpawner.doll_transfer_finished.connect(
 		func():
+			$DollSpawner.play_random_sound()
 			$HassouButton.reset_button()
 			$HaikiButton.reset_button()
 			await get_tree().create_timer(0.1).timeout
